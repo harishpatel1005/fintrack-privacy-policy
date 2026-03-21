@@ -155,13 +155,13 @@
   </div>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: March 20, 2026 &nbsp;·&nbsp; Effective: March 20, 2026</p>
+  <p class="meta">Last updated: March 21, 2026 &nbsp;·&nbsp; Effective: March 21, 2026</p>
 
   <div class="highlight-box">
     <strong>The short version</strong>
-    FinTrack is a 100% offline app. All your financial data is stored only on your device.
-    We do not collect, transmit, or share any personal information ever.
-    This app does not collect or process personal data as defined under applicable data protection laws.
+    All your financial data is stored only on your device and never leaves it.
+    We do not collect any personal or financial information.
+    The app uses Firebase (by Google) only to collect anonymous crash reports and basic usage statistics (e.g. app open events) to help improve stability.
   </div>
 
   <!-- 1 -->
@@ -172,16 +172,16 @@
   </p>
 
   <!-- 2 -->
-  <h2>2. Data we do NOT collect <span class="badge">None</span></h2>
-  <p>FinTrack has <strong>no internet permission</strong> and never contacts any server. We do not collect:</p>
+  <h2>2. Data we do NOT collect</h2>
+  <p>We never collect any personal or financial data. Specifically, we do not collect:</p>
   <ul class="no-bullet">
     <li>Names, email addresses, or account credentials</li>
     <li>Transaction amounts, descriptions, or financial history</li>
     <li>Device identifiers, advertising IDs, or IP addresses</li>
     <li>Location data</li>
-    <li>Usage analytics or crash reports</li>
     <li>Biometric data (fingerprint / face)</li>
   </ul>
+  <p>The only data transmitted off your device is anonymous crash reports and usage statistics via Firebase (see Section 8).</p>
 
   <!-- 3 -->
   <h2>3. Data stored on your device</h2>
@@ -203,17 +203,17 @@
       </tr>
       <tr>
         <td>Your name, preferred currency, opening balance</td>
-        <td>SharedPreferences (device storage)</td>
+        <td>EncryptedSharedPreferences (AES-256, device storage)</td>
         <td>Personalisation</td>
       </tr>
       <tr>
         <td>PIN hash (PBKDF2-SHA256, 100 000 iterations)</td>
-        <td>SharedPreferences (device storage)</td>
+        <td>EncryptedSharedPreferences (AES-256, device storage)</td>
         <td>App lock security</td>
       </tr>
       <tr>
         <td>App settings (reminders, auto-backup toggle, etc.)</td>
-        <td>SharedPreferences (device storage)</td>
+        <td>EncryptedSharedPreferences (AES-256, device storage)</td>
         <td>User preferences</td>
       </tr>
       <tr>
@@ -258,7 +258,7 @@
   <h2>6. App lock PIN</h2>
   <p>
     Your PIN is never stored in plain text. It is hashed using PBKDF2-SHA256 with a random
-    256-bit salt and 100 000 iterations before being saved to SharedPreferences.
+    256-bit salt and 100 000 iterations before being saved to EncryptedSharedPreferences (AES-256).
     The raw PIN is never written to disk or transmitted anywhere.
   </p>
 
@@ -273,17 +273,19 @@
 
   <!-- 8 -->
   <h2>8. Third-party services</h2>
-  <p>
-    FinTrack uses no third-party SDKs for analytics, advertising, crash reporting, or any
-    other purpose. The only libraries used are standard Android Jetpack libraries
-    (Room, WorkManager, Navigation, Biometric) provided by Google as part of the Android platform.
-  </p>
+  <p>FinTrack uses the following Firebase services provided by Google:</p>
+  <ul>
+    <li><strong>Firebase Crashlytics</strong> — collects anonymous crash reports (device model, Android version, stack trace) to help fix bugs. No personal or financial data is included.</li>
+    <li><strong>Firebase Analytics</strong> — collects anonymous usage data (app open events, session duration) to understand how the app is used. No personal or financial data is included.</li>
+  </ul>
+  <p>Both services are governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. No advertising SDKs are used.</p>
 
   <!-- 9 -->
   <h2>9. Children's privacy</h2>
   <p>
-    FinTrack does not knowingly collect any information from anyone, including children under
-    the age of 13. Because no data is collected at all, the App is safe for users of any age.
+    FinTrack does not knowingly collect any personal information from anyone, including children
+    under the age of 13. The only data collected is anonymous crash reports and usage statistics
+    via Firebase, which contain no personal or financial information.
   </p>
 
   <!-- 10 -->
@@ -301,11 +303,12 @@
   <h2>11. Security</h2>
   <p>We take the security of your local data seriously:</p>
   <ul class="no-bullet">
-    <li>No internet permission the App cannot make network requests</li>
+    <li>All preferences encrypted using AES-256 via EncryptedSharedPreferences</li>
     <li>PIN stored as PBKDF2 hash, never in plain text</li>
     <li>Biometric data handled exclusively by Android OS secure hardware</li>
     <li>Backup files shared via Android FileProvider (no world-readable paths)</li>
     <li>Release build uses code minification and obfuscation (ProGuard)</li>
+    <li>Internet access used only for Firebase crash and analytics reporting — no financial data is ever transmitted</li>
   </ul>
 
   <!-- 12 -->
